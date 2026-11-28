@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KTR Bot — Bot Discord créé par KTR">
+<title>KTR BOT — Créé par KTR</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#050507;
+  --panel:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.10);
+  --text:#f7f7fb;
+  --muted:#92929e;
+  --purple:#9b6cff;
+  --purple2:#6d3df5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.bg{position:fixed;inset:0;z-index:-3;background:
+radial-gradient(circle at 50% 0%,rgba(126,72,255,.18),transparent 30%),
+radial-gradient(circle at 10% 55%,rgba(91,44,190,.10),transparent 28%),
+radial-gradient(circle at 90% 75%,rgba(52,100,255,.08),transparent 28%),#050507}
+.noise{position:fixed;inset:0;z-index:-2;opacity:.035;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+.nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:min(1120px,92%);height:64px;padding:0 18px 0 24px;border:1px solid var(--line);border-radius:18px;background:rgba(7,7,10,.65);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-between;z-index:20;transition:.3s}
+.brand{font-weight:900;letter-spacing:-.7px}.brand span,.section h2 span,.hero h1 span,.about h2 span,.cta h2 span,.footer-brand span{color:var(--purple)}
+.nav nav{display:flex;gap:28px}.nav nav a{font-size:13px;color:#a6a6b0;transition:.25s}.nav nav a:hover{color:#fff}
+.nav-btn{padding:10px 15px;border:1px solid var(--line);border-radius:11px;font-size:12px;font-weight:700;background:rgba(255,255,255,.04);transition:.25s}.nav-btn:hover{border-color:rgba(155,108,255,.6);transform:translateY(-2px)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 22px 70px;position:relative}
+.hero-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(123,70,255,.22);filter:blur(100px);z-index:-1;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-30px) scale(1.05)}}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2.5px;color:#a996d9;margin-bottom:24px}
+.hero h1{font-size:clamp(70px,14vw,150px);line-height:.82;letter-spacing:-9px;font-weight:900;text-shadow:0 20px 70px rgba(0,0,0,.45)}
+.lead{max-width:620px;color:var(--muted);font-size:17px;line-height:1.75;margin:34px 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:12px;font-size:13px;font-weight:800;transition:.3s;border:1px solid transparent}
+.btn.primary{background:linear-gradient(135deg,var(--purple),var(--purple2));box-shadow:0 12px 45px rgba(120,70,255,.25)}
+.btn.primary:hover{transform:translateY(-4px);box-shadow:0 18px 55px rgba(120,70,255,.42)}
+.btn.ghost{background:rgba(255,255,255,.04);border-color:var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-4px)}
+.scroll-hint{position:absolute;bottom:32px;color:#686872;font-size:10px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.scroll-hint span{width:7px;height:7px;border-radius:50%;background:var(--purple);box-shadow:0 0 15px var(--purple);animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(7px);opacity:.4}}
+.section{min-height:90vh;padding:150px 7vw;display:flex;align-items:center}
+.section-head{max-width:850px;margin-bottom:50px}
+.section h2,.about h2,.cta h2{font-size:clamp(42px,6vw,78px);letter-spacing:-4px;line-height:.95}
+.section-head p,.about-copy>p,.cta p{max-width:650px;color:var(--muted);line-height:1.8;margin-top:22px}
+.cards{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{min-height:250px;padding:30px;border:1px solid var(--line);border-radius:22px;background:var(--panel);backdrop-filter:blur(12px);transition:.45s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 20% 0%,rgba(155,108,255,.15),transparent 35%);opacity:0;transition:.4s}
+.card:hover{transform:translateY(-10px);border-color:rgba(155,108,255,.45);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.card:hover:before{opacity:1}.icon{font-size:30px;margin-bottom:45px}.card h3{font-size:19px;margin-bottom:12px;position:relative}.card p{color:var(--muted);font-size:14px;line-height:1.7;position:relative}
+.about{padding-top:120px}.about-box{width:100%;max-width:1120px;margin:auto;padding:55px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(155,108,255,.10),rgba(255,255,255,.025));display:grid;grid-template-columns:1fr .8fr;gap:50px;align-items:center}
+.about-copy .btn{margin-top:30px}
+.terminal{border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;background:#08080b;box-shadow:0 25px 80px rgba(0,0,0,.35)}
+.terminal-top{height:38px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:0 14px;gap:7px}.terminal-top i{width:8px;height:8px;border-radius:50%;background:#333}
+.terminal-body{padding:25px;font:13px/2.1 ui-monospace,SFMono-Regular,Consolas,monospace}.purple{color:var(--purple)}.muted{color:#686872}.online{color:#8edb9a}
+.cta{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px}.cta-inner{max-width:760px}.cta .btn{margin-top:30px}
+footer{padding:65px 20px 35px;text-align:center;border-top:1px solid var(--line);color:#696972}
+.footer-brand{font-size:22px;font-weight:900;color:#fff;margin-bottom:12px}.footer-brand span{color:var(--purple)}
+footer p{font-size:10px;font-weight:900;letter-spacing:3px;color:#aaa;margin-bottom:10px}
+footer a{font-size:12px;color:#9e87d1}footer small{display:block;margin-top:30px;font-size:10px;color:#4f4f56}
+.reveal{opacity:0;transform:translateY(70px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.left{transform:translateX(-70px)}.reveal.right{transform:translateX(70px)}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:800px){
+ .nav{height:58px}.nav nav{display:none}.nav-btn{padding:9px 12px}
+ .hero h1{font-size:70px;letter-spacing:-5px}.lead{font-size:15px}
+ .section{padding:110px 6vw}.cards{grid-template-columns:1fr}.card{min-height:200px}
+ .about-box{grid-template-columns:1fr;padding:30px}.about{padding-top:80px}
+ .section h2,.about h2,.cta h2{letter-spacing:-2.5px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero-glow,.scroll-hint span{animation:none}}
+
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="noise"></div>
+
+<header class="nav">
+  <a class="brand" href="#home"><span>KTR</span> BOT</a>
+  <nav>
+    <a href="#home">Accueil</a>
+    <a href="#features">Fonctions</a>
+    <a href="#about">À propos</a>
+  </nav>
+  <a class="nav-btn" href="https://guns.lol/ktr13k144" target="_blank" rel="noopener">guns.lol ↗</a>
+</header>
+
+
+<div class="sound-controller">
+  <button id="soundBtn" type="button" aria-label="Activer ou couper le son">🔊</button>
+  <input id="volumeSlider" type="range" min="0" max="100" value="8" aria-label="Volume">
+</div>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-glow"></div>
+  <div class="eyebrow reveal">● BOT DISCORD • EN LIGNE</div>
+  <div class="brand-mark reveal"><span>KTR</span><b>BOT</b></div>
+  <p class="lead reveal">Un bot Discord pensé pour rendre ton serveur plus puissant, plus pratique et plus stylé.</p>
+  <div class="actions reveal">
+    <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1551628175421870091&permissions=3230720&integration_type=0&scope=bot%20applications.commands" target="_blank" rel="noopener">Ajouter le bot <span>→</span></a>
+    <a class="btn ghost" href="https://guns.lol/ktr13k144" target="_blank" rel="noopener">Voir mon profil</a>
+  </div>
+  <div class="scroll-hint reveal"><span></span> Fais défiler</div>
+<div class="music-player reveal" aria-label="Lecteur musique">
+  <button id="musicToggle" type="button">♫ <span>Musique</span></button>
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/ragnar-2.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+</section>
+
+<section id="features" class="section">
+  <div class="section-head reveal">
+    <div class="eyebrow">01 / FONCTIONS</div>
+    <h2>Fait pour <span>ton serveur.</span></h2>
+    <p>Une base propre pour présenter les fonctionnalités de ton bot sans surcharger le site.</p>
+  </div>
+  <div class="cards">
+    <article class="card reveal">
+      <div class="icon">⚡</div>
+      <h3>Rapide</h3>
+      <p>Commandes simples, interface claire et expérience fluide pour les membres.</p>
+    </article>
+    <article class="card reveal">
+      <div class="icon">🛡</div>
+      <h3>Modération</h3>
+      <p>Présente ici tes commandes de modération et les outils de gestion du serveur.</p>
+    </article>
+    <article class="card reveal">
+      <div class="icon">🎮</div>
+      <h3>Gaming</h3>
+      <p>Des fonctions pensées pour les communautés gaming et leurs serveurs Discord.</p>
+    </article>
+  </div>
+</section>
+
+<section id="about" class="section about">
+  <div class="about-box reveal">
+    <div class="about-copy">
+      <div class="eyebrow">02 / LE CRÉATEUR</div>
+      <h2>Créé par <span>KTR.</span></h2>
+      <p>Tu peux retrouver mon profil, mes liens et mes projets ici.</p>
+      <a class="btn primary" href="https://guns.lol/ktr13k144" target="_blank" rel="noopener">guns.lol / ktr13k144 ↗</a>
+    </div>
+    <div class="terminal">
+      <div class="terminal-top"><i></i><i></i><i></i></div>
+      <div class="terminal-body">
+        <p><span class="purple">$</span> whoami</p>
+        <p class="muted">ktr</p>
+        <p><span class="purple">$</span> project</p>
+        <p class="muted">KTR BOT</p>
+        <p><span class="purple">$</span> status</p>
+        <p class="online">● ONLINE</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-inner reveal">
+    <div class="eyebrow">03 / PRÊT ?</div>
+    <h2>Rejoins <span>KTR BOT.</span></h2>
+    <p>Ajoute le bot à ton serveur et découvre ses fonctionnalités.</p>
+    <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1551628175421870091&permissions=3230720&integration_type=0&scope=bot%20applications.commands" target="_blank" rel="noopener">Ajouter KTR BOT →</a>
+  </div>
+</section>
+
+<section class="final-message">
+  <div class="final-message-inner reveal">
+    <div class="eyebrow">04 / BIENTÔT</div>
+    <h2>Notre Discord arrive<br><span>à grand pas.</span></h2>
+    <p>Et on sera les numéro 1.</p>
+    <div class="final-line"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">KTR <span>BOT</span></div>
+  <p>BOT CRÉÉ PAR KTR</p>
+  <a href="https://guns.lol/ktr13k144" target="_blank" rel="noopener">guns.lol/ktr13k144</a>
+  <small>© 2026 KTR — Tous droits réservés.</small>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.14 });
+
+document.querySelectorAll(".reveal").forEach((el, i) => {
+  el.style.transitionDelay = `${Math.min(i * 45, 220)}ms`;
+  observer.observe(el);
+});
+
+const nav = document.querySelector(".nav");
+window.addEventListener("scroll", () => {
+  nav.style.background = window.scrollY > 40
+    ? "rgba(7,7,10,.86)"
+    : "rgba(7,7,10,.65)";
+}, { passive: true });
+
+</script>
+</body>
+</html>
