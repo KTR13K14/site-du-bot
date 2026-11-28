@@ -1,1 +1,0 @@
-Place ton fichier audio nommé 'ragnar-2.mp3' dans ce dossier si tu as le droit de l'utiliser. Le site le jouera à 8% du volume après clic sur le bouton Musique. Les navigateurs bloquent généralement l'autoplay avec son sans interaction.
